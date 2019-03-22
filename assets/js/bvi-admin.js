@@ -1,3 +1,6 @@
+/*!
+ * Button visually impaired v1.0.5
+ */
 jQuery(document).ready(function($){
     $("#bvi_settings_save").submit(function(e){
         e.preventDefault();
@@ -49,10 +52,10 @@ jQuery(document).ready(function($){
             dataType: 'json',
             success: function(data) {
                 $.notify({
-                        message: 'Настройки сброшены'
+                        message: data.msg
                     },
                     {
-                        type: 'info',
+                        type: data.type,
                         placement: {
                             from: "top",
                             align: "center",

@@ -4,37 +4,48 @@
  * Plugin Name: Button visually impaired
  * Plugin URI: http://www.bvi.isvek.ru/
  * Description: Версия плагина для слабовидящих.
- * Version: 1.0.3
+ * Version: 1.0.5
  * Author: Vek
- * Author URI: http://www.isvek.ru/vek
+ * Author URI: http://www.bvi.isvek.ru/vek
+ * License: GPL-2.0+
+ * License URI: http://www.gnu.org/licenses/gpl-2.0.txt
  */
 
 class ButtonVisuallyImpaired
 {
     public $plugin_name = 'Button visually impaired';
-    public $ver = '1.0.3';
+    public $ver = '1.0.5';
     public $get_option;
 
     public function __construct()
     {
         $this->get_option = get_option('database_bvi');
 
-        add_action('wp_ajax_settings_save', array($this,'settings_save'));
-        add_action('wp_ajax_settings_reset', array($this,'settings_reset'));
-        add_action('plugins_loaded', array(&$this,'constants'));
-        add_action('admin_menu', array(&$this,'add_plugin_menu'));
+        add_action('wp_ajax_settings_save', array($this, 'settings_save'), 10, 0);
+        add_action('wp_ajax_settings_reset', array($this, 'settings_reset'), 10, 0);
+        add_action('plugins_loaded', array(&$this, 'constants'), 10, 0);
+        /*
+        add_action('plugins_loaded',array($this, 'languages'), 10, 0);
+        */
+        add_action('admin_menu', array(&$this, 'add_plugin_menu'), 10, 0);
 
         if ($this->get_option['BviPanel'] == '1')
         {
-            add_action('wp_enqueue_scripts', array(&$this,'scripts'));
-            add_action('wp_enqueue_scripts', array(&$this,'css'));
+            add_action('wp_enqueue_scripts', array(&$this, 'scripts'), 10, 0);
+            add_action('wp_enqueue_scripts', array(&$this, 'css'), 10, 0);
 
-            add_shortcode('bvi', array(&$this, 'shortcode'));
+            add_shortcode('bvi', array(&$this, 'shortcode'), 10, 0);
             add_filter('widget_text', 'do_shortcode');
         }
 
-        register_activation_hook( __FILE__, array($this,'activation_plugin'));
+        register_activation_hook( __FILE__, array($this, 'activation_plugin'));
     }
+
+    /*
+    public function languages() {
+        load_plugin_textdomain( 'bvi_languages', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+    }
+    */
 
     public function shortcode($atts, $content = null)
     {
@@ -49,7 +60,7 @@ class ButtonVisuallyImpaired
             $bvi_text = null;
         }
 
-        return '<div class="bvi-button"><a href="#" class="bvi-panel-open">'.$this->icon().' '.$bvi_text.'</a></div>';
+        return '<div class="bvi-button"><a href="#" class="bvi-panel-open"><span class="bvi-glyphicon bvi-glyphicon-eye"></span> '.$bvi_text.'</a></div>';
     }
 
     public function constants()
@@ -68,7 +79,7 @@ class ButtonVisuallyImpaired
         wp_enqueue_script('bvi-bootstrap-notify');
 
         wp_register_script('bvi-admin-js', BVI_PLUGIN_JS.'bvi-admin.min.js', array('jquery', 'wp-color-picker'), '0.1', true);
-        wp_localize_script('bvi-admin-js','bvi', array('ajaxurl'=> admin_url('admin-ajax.php')));
+        wp_localize_script('bvi-admin-js', 'bvi', array('ajaxurl'=> admin_url('admin-ajax.php')));
         wp_enqueue_script('bvi-admin-js');
     }
 
@@ -76,10 +87,10 @@ class ButtonVisuallyImpaired
     {
         wp_enqueue_style( 'wp-color-picker' );
 
-        wp_register_style('bvi-bootstrap',BVI_PLUGIN_CSS.'bootstrap.min.css','',$this->ver);
+        wp_register_style('bvi-bootstrap', BVI_PLUGIN_CSS.'bootstrap.min.css', '', $this->ver);
         wp_enqueue_style('bvi-bootstrap');
 
-        wp_register_style('bvi-admin',BVI_PLUGIN_CSS.'bvi-admin.min.css','',$this->ver);
+        wp_register_style('bvi-admin', BVI_PLUGIN_CSS.'bvi-admin.min.css', '', $this->ver);
         wp_enqueue_style('bvi-admin');
     }
 
@@ -87,15 +98,29 @@ class ButtonVisuallyImpaired
     {
         wp_enqueue_script('jquery');
 
-        wp_register_script('responsivevoice',BVI_PLUGIN_JS.'responsivevoice.min.js', array('jquery'),'1.5.0', $this->no_work());
+        wp_register_script('responsivevoice',BVI_PLUGIN_JS.'responsivevoice.min.js', array('jquery'), '1.5.0', $this->no_work());
         wp_enqueue_script('responsivevoice');
 
-        wp_register_script('bvi-panel',BVI_PLUGIN_JS.'bvi-panel.min.js', array('jquery'),'0.1', $this->no_work());
-        wp_localize_script('bvi-panel', 'bvi', $this->get_option);
+        wp_register_script('bvi-panel',BVI_PLUGIN_JS.'bvi-init-panel.min.js', array('jquery'),'0.1', $this->no_work());
+        wp_localize_script('bvi-panel', 'bvi', array(
+            'BviPanel'              => $this->get_option['BviPanel'],
+            'BviPanelBg'            => $this->get_option['BviPanelBg'],
+            'BviPanelFontSize'      => $this->get_option['BviPanelFontSize'],
+            'BviPanelLetterSpacing' => $this->get_option['BviPanelLetterSpacing'],
+            'BviPanelLineHeight'    => $this->get_option['BviPanelLineHeight'],
+            'BviPanelImg'           => $this->get_option['BviPanelImg'],
+            'BviPanelImgXY'         => $this->get_option['BviPanelImgXY'],
+            'BviPanelReload'        => $this->get_option['BviPanelReload'],
+            'BviPanelText'          => $this->get_option['BviPanelText'],
+            'BviPanelCloseText'     => $this->get_option['BviPanelCloseText'],
+            'BviCloseClassAndId'    => $this->get_option['BviCloseClassAndId'],
+            'BviFixPanel'           => $this->get_option['BviFixPanel'],
+            'BviPlay'               => $this->get_option['BviPlay']
+        ));
         wp_enqueue_script('bvi-panel');
-
-        wp_register_script('bvi', BVI_PLUGIN_JS.'bvi.min.js', array('jquery'), $this->ver, $this->no_work());
-        wp_enqueue_script('bvi');
+        
+        wp_register_script('bvi-js', BVI_PLUGIN_JS.'bvi.min.js', array('jquery'), $this->ver, $this->no_work());
+        wp_enqueue_script('bvi-js');
 
         wp_register_script('bvi-cookie',BVI_PLUGIN_JS.'js.cookie.min.js', array('jquery'),'2.1.3', $this->no_work());
         wp_enqueue_script('bvi-cookie');
@@ -103,16 +128,9 @@ class ButtonVisuallyImpaired
 
     public function css()
     {
-        //global $wp_styles;
-        //wp_enqueue_style('bvi-ie',BVI_PLUGIN_CSS.'ie.min.css','',$this->ver);
-        //$wp_styles->add_data('bvi-ie', 'conditional', 'IE' );
+        wp_register_style('bvi-default', BVI_PLUGIN_CSS.'bvi.min.css','',$this->ver);
+        wp_enqueue_style('bvi-default');
 
-        //wp_register_style('bvi-b',BVI_PLUGIN_CSS.'bootstrap.css','',$this->ver);
-        //wp_enqueue_style('bvi-b');
-
-        wp_register_style('bvi',BVI_PLUGIN_CSS.'bvi.min.css','',$this->ver);
-        wp_enqueue_style('bvi');
-        
         $BviTextBg = $this->get_option['BviTextBg'];
         $BviTextColor = $this->get_option['BviTextColor'];
         $BviSizeText = $this->get_option['BviSizeText'];
@@ -149,15 +167,12 @@ class ButtonVisuallyImpaired
 			color: {$BviTextColor};
 		    text-decoration: none;
 		}
-		.bvi-eye.bvi-color svg {
-		    fill: {$BviTextColor}; 
-		    width: {$BviSizeIcon}px;
-		    height: {$BviSizeIcon}px;
-		    display: inline-block;
-		    vertical-align: middle;
-		}";
+		.bvi-glyphicon-eye {
+		    font-size: {$BviSizeIcon}px;
+		}
+		";
 
-        wp_add_inline_style( 'bvi', $custom_css );
+        wp_add_inline_style( 'bvi-default', $custom_css );
     }
 
     private function color($hex, $percent) {
@@ -204,7 +219,7 @@ class ButtonVisuallyImpaired
     {
         if (function_exists('add_menu_page')){
             $admin_menu = add_menu_page(
-                "Плагин для слабовидящих bvi v{$this->ver}",
+                __("Плагин для слабовидящих bvi v{$this->ver}", 'bvi_languages'),
                 "bvi v{$this->ver}",
                 'administrator',
                 'bvi',
@@ -226,13 +241,13 @@ class ButtonVisuallyImpaired
         $screen->add_help_tab(
             array(
                 'id' => 'contact_help_tab2',
-                'title' => 'Документация',
-                'content' => '<p>Информаци по плагину находится по адресу <a href="http://bvi.isvek.ru/pages/install" target="_blank">http://bvi.isvek.ru/pages/install</a></p>'
+                'title' => __('Документация', 'bvi_languages'),
+                'content' => '<p>'.__('Дополнительная информация находится по адресу', 'bvi_languages').' <a href="http://bvi.isvek.ru/pages/install" target="_blank">http://bvi.isvek.ru/pages/install</a></p>'
             ));
         $screen->add_help_tab(array(
             'id'  => 'contact_help_tab1',
-            'title' => 'Контакты',
-            'content' => '<p>По всем вопросам пишите на почту <a href="mailto:oleg@isvek.ru" title="oleg@isvek.ru">oleg@isvek.ru</a> или воспользуйтесь <a href="http://bvi.isvek.ru/pages/contact" target="_blank">формой обратной связи</a></p>'
+            'title' => __('Контакты', 'bvi_languages'),
+            'content' => '<p>'.__('По всем вопросам пишите на почту', 'bvi_languages').' <a href="mailto:oleg@isvek.ru" title="oleg@isvek.ru">oleg@isvek.ru</a> '.__('или воспользуйтесь', 'bvi_languages').' <a href="http://bvi.isvek.ru/pages/contact" target="_blank">'.__('формой обратной связи', 'bvi_languages').'</a></p>'
         ));
     }
 
@@ -254,11 +269,6 @@ class ButtonVisuallyImpaired
         {
             $db = self::settings_default();
             add_option('database_bvi',$db);
-
-            if(get_option('database_bvi') !== false)
-            {
-                update_option('database_bvi', $db);
-            }
         }
     }
 
@@ -272,7 +282,7 @@ class ButtonVisuallyImpaired
             }
             else
             {
-                echo '<div class="wrap"><h1>Страница не найдена</h1></div>';
+                echo '<div class="wrap"><h1>'.__('Страница не найдена', 'bvi_languages').'</h1></div>';
             }
         }
     }
@@ -303,7 +313,7 @@ class ButtonVisuallyImpaired
                 $this->get_option['BviPlay']                       = esc_attr($_POST['BviPlay']);
 
                 update_option('database_bvi', $this->get_option);
-                wp_send_json(array("msg" => "Настройки сохранены", "type" => "success"));
+                wp_send_json(array("msg" => __("Настройки сохранены", "bvi_languages"), "type" => "success"));
             }
         }
         else
@@ -319,6 +329,7 @@ class ButtonVisuallyImpaired
             if (!empty($_POST) && check_admin_referer('settings_reset', 'settings_reset'))
             {
                 update_option('database_bvi', $this->settings_default());
+                wp_send_json(array("msg" => __("Настройки сброшены", "bvi_languages"), "type" => "info"));
             }
         }
         else
@@ -332,34 +343,25 @@ class ButtonVisuallyImpaired
         $SettingsDefaultDataBase = array(
             'BviPanel'                      => 0,
             'BviPanelBg'                    => 'white',
-            'BviPanelFontSize'              => '18',
+            'BviPanelFontSize'              => '12',
             'BviPanelLetterSpacing'         => 'normal',
             'BviPanelLineHeight'            => 'normal',
             'BviPanelImg'                   => 1,
             'BviPanelImgXY'                 => 1,
             'BviPanelReload'                => 0,
             'BviPanelNoWork'                => 0,
-            'BviPanelText'                  => 'Версия для слабовидящих',
-            'BviPanelCloseText'             => 'Обычная версия сайта',
+            'BviPanelText'                  => __('Версия для слабовидящих', 'bvi_languages'),
+            'BviPanelCloseText'             => __('Обычная версия сайта', 'bvi_languages'),
             'BviFixPanel'                   => 1,
             'ver'                           => 'Button visually impaired version '.$this->ver,
-            'BviCloseClassAndId'            => '',
+            'BviCloseClassAndId'            => '.hide-screen-fixed',
             'BviTextBg'                     => '#e53935',
             'BviTextColor'                  => '#ffffff',
             'BviSizeText'                   => '14',
-            'BviSizeIcon'                   => '30',
+            'BviSizeIcon'                   => '20',
             'BviPlay'                       => 1
         );
         return $SettingsDefaultDataBase;
-    }
-    public function icon()
-    {
-        $user_agent = $_SERVER["HTTP_USER_AGENT"];
-        if (strpos($user_agent, "MSIE") !== false) {
-            return '<span class="bvi-panel-glyphicon bvi-panel-glyphicon-eye"></span>';
-        } else {
-            return '<span class="bvi-eye bvi-color"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve"><g><path d="M256,128c-81.9,0-145.7,48.8-224,128c67.4,67.7,124,128,224,128c99.9,0,173.4-76.4,224-126.6 C428.2,198.6,354.8,128,256,128z M256,347.3c-49.4,0-89.6-41-89.6-91.3c0-50.4,40.2-91.3,89.6-91.3s89.6,41,89.6,91.3 C345.6,306.4,305.4,347.3,256,347.3z"/><g><path d="M256,224c0-7.9,2.9-15.1,7.6-20.7c-2.5-0.4-5-0.6-7.6-0.6c-28.8,0-52.3,23.9-52.3,53.3c0,29.4,23.5,53.3,52.3,53.3 s52.3-23.9,52.3-53.3c0-2.3-0.2-4.6-0.4-6.9c-5.5,4.3-12.3,6.9-19.8,6.9C270.3,256,256,241.7,256,224z"/></g></g></svg></span> ';
-        }
     }
 }
 $Bvi = new ButtonVisuallyImpaired();
@@ -369,7 +371,7 @@ class Bvi_Widget extends WP_Widget
 {
     function Bvi_Widget()
     {
-        parent::__construct(false, 'Версия для слабовидящих');
+        parent::__construct(false, __('Версия для слабовидящих', 'bvi_languages'));
         add_action( 'load-widgets.php', array(&$this, 'load_widgets') );
     }
 
@@ -403,30 +405,21 @@ class Bvi_Widget extends WP_Widget
     function form($instance)
     {
         $db = get_option('database_bvi');
-        $title = ! empty( $instance['title'] ) ? $instance['title'] : 'Версия для слабовидящих';
+        $title = ! empty( $instance['title'] ) ? $instance['title'] : __('Версия для слабовидящих', 'bvi_languages');
         echo '<p>
 			<input class="widefat" id="'.$this->get_field_id( "title" ).'" name="'.$this->get_field_name( "title" ).'" type="text" value="'.esc_attr( $title ).'">
 		</p>';
-        echo'<b>Фон кнопки</b><br><input id="BviTextBg" type="text" name="'.$this->get_field_name('BviTextBg').'" value="'. $db['BviTextBg'].'" class="color-picker" /><br>
-             <b>Цвет текста кнопки иконки</b><br><input id="BviTextColor" type="text" name="'.$this->get_field_name('BviTextColor').'" value="'. $db['BviTextColor'].'" class="color-picker" />';
+        echo'<b>'.__('Фон кнопки', 'bvi_languages').'</b><br><input id="BviTextBg" type="text" name="'.$this->get_field_name('BviTextBg').'" value="'. $db['BviTextBg'].'" class="color-picker" /><br>
+             <b>'.__('Цвет текста кнопки иконки', 'bvi_languages').'</b><br><input id="BviTextColor" type="text" name="'.$this->get_field_name('BviTextColor').'" value="'. $db['BviTextColor'].'" class="color-picker" />';
          
     }
 
-    function load_widgets() {
+    function load_widgets()
+    {
         wp_enqueue_style( 'wp-color-picker' );
         wp_enqueue_script( 'wp-color-picker' );
         wp_register_script('bvi-widget', BVI_PLUGIN_JS.'widget.js', array('jquery'), '3.0.0', true);
         wp_enqueue_script('bvi-widget');
-    }
-
-    public function icon()
-    {
-        $user_agent = $_SERVER["HTTP_USER_AGENT"];
-        if (strpos($user_agent, "MSIE") !== false) {
-            return '<span class="bvi-panel-glyphicon bvi-panel-glyphicon-eye"></span>';
-        } else {
-            return '<span class="bvi-eye bvi-color"><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="512px" height="512px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve"><g><path d="M256,128c-81.9,0-145.7,48.8-224,128c67.4,67.7,124,128,224,128c99.9,0,173.4-76.4,224-126.6 C428.2,198.6,354.8,128,256,128z M256,347.3c-49.4,0-89.6-41-89.6-91.3c0-50.4,40.2-91.3,89.6-91.3s89.6,41,89.6,91.3 C345.6,306.4,305.4,347.3,256,347.3z"/><g><path d="M256,224c0-7.9,2.9-15.1,7.6-20.7c-2.5-0.4-5-0.6-7.6-0.6c-28.8,0-52.3,23.9-52.3,53.3c0,29.4,23.5,53.3,52.3,53.3 s52.3-23.9,52.3-53.3c0-2.3-0.2-4.6-0.4-6.9c-5.5,4.3-12.3,6.9-19.8,6.9C270.3,256,256,241.7,256,224z"/></g></g></svg></span> ';
-        }
     }
 
     public function template_button()
@@ -442,7 +435,7 @@ class Bvi_Widget extends WP_Widget
             $text = FALSE;
         }
 
-        return '<div class="bvi-button"><a href="#" class="bvi-panel-open">'.$this->icon().' '.$text.'</a></div>';
+        return '<div class="bvi-button" style="text-align: center;"><a href="#" class="bvi-panel-open" style="width: 100%"><span class="bvi-glyphicon bvi-glyphicon-eye"></span> '.$text.'</a></div>';
     }
 }
 $BviPanel = get_option('database_bvi');
