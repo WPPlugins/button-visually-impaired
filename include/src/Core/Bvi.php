@@ -29,6 +29,7 @@ if ( ! class_exists( 'Bvi' ) ) {
 			if ( ! empty( $option['bviActive'] ) && filter_var( $option['bviActive'], FILTER_VALIDATE_BOOLEAN ) ) {
 				add_action( 'wp_enqueue_scripts', [ $this, 'frontendAssets' ], 999, 0 );
 				add_shortcode( 'bvi-shortcode', [ $this, 'shortcode' ] );
+				add_shortcode( 'bvi', [ $this, 'shortcode' ] );
 			}
 		}
 

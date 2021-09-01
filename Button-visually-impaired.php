@@ -11,7 +11,7 @@
  * Plugin Name: Button visually impaired
  * Plugin URI: http://bvi.isvek.ru/
  * Description: Button visually impaired — это плагин, который автоматически изменяет версию вашего сайта для слабовидящих людей. Панель на сайте для слабовидящих дает возможность изменять цветовую гамму сайта, размеры шрифтов, синтезатор речи озвучит вслух изменения настроек. С помощью неё можно изменять функции сайта, которые удовлетворят потребностями людей с ограниченными возможностями.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: Veks
  * Text Domain: bvi
  * Domain Path: /languages
@@ -28,8 +28,9 @@ define( 'BVI_LANG_PATH', dirname( plugin_basename( __FILE__ ) ) . '/languages' )
 
 const BVI_URL_CSS     = BVI_URL . 'assets/css/';
 const BVI_URL_JS      = BVI_URL . 'assets/js/';
-const BVI_VERSION     = '2.1.0';
+const BVI_VERSION     = '2.2.0';
 const BVI_PHP_VERSION = '7.4';
+
 /**
  * Bvi only works in PHP 7.4 or later
  */

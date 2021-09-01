@@ -1,10 +1,10 @@
 ﻿=== Button visually impaired ===
 Contributors: veks
 Donate link: http://bvi.isvek.ru/donate/
-Tags: bvi, button, visually, impaired, title, accessibility, accessible, navigation, wcag, focus, alt text, labels, aria
+Tags: accessible, button, visually, impaired, title, accessibility, navigation, wcag, focus, alt text, labels, aria
 Requires at least: 4.3.1
 Tested up to: 5.8
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -56,7 +56,10 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Changelog ==
 
-= 2.0.1 =
+= 2.2.0 =
+* Исправление ошибок;
+
+= 2.1.0 =
 * Обновление интерфейса панели;
 * Исправление ошибок;
 * Добавлен перевод English (United States);
