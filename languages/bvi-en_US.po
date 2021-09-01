@@ -1,0 +1,311 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Button visually impaired\n"
+"POT-Creation-Date: 2021-08-18 23:02+0300\n"
+"PO-Revision-Date: 2021-08-18 23:11+0300\n"
+"Last-Translator: isvek <bvi@isvek.ru>\n"
+"Language-Team: veks bvi@isvek.ru\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.0\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-WPHeader: button-visually-impaired.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"Report-Msgid-Bugs-To:\n"
+"X-Loco-Version: 2.5.3; wp-5.8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: button-visually-impaired.php:39
+#, php-format
+msgid ""
+"<div class=\"notice notice-error is-dismissible\"><p>Для работы плагина "
+"Button visually impaired требуется минимум версия <strong>%1$s</strong> PHP. "
+"У Вас <strong>%2$s</strong>PHP версия.</p></div>"
+msgstr ""
+"<div class=\"notice notice-error is-dismissible\"><p>The Button visually "
+"impaired requires at least <strong>%1$s </strong> PHP version to work. You "
+"have <strong>%2$s </strong> PHP version. </p></div>"
+
+#: include/src/Core/Admin.php:157 include/src/Core/Admin.php:582
+msgid "Плагин активен"
+msgstr "Plugin is active"
+
+#: include/src/Core/Admin.php:165 include/src/Core/Admin.php:303
+#: include/src/Core/Admin.php:320 include/src/Core/Admin.php:337
+#: include/src/Core/Admin.php:354 include/src/Core/Admin.php:371
+msgid "Нет"
+msgstr "No"
+
+#: include/src/Core/Admin.php:166 include/src/Core/Admin.php:304
+#: include/src/Core/Admin.php:321 include/src/Core/Admin.php:338
+#: include/src/Core/Admin.php:355 include/src/Core/Admin.php:372
+msgid "Да"
+msgstr "Yes"
+
+#: include/src/Core/Admin.php:173 include/src/Core/Admin.php:192
+#: include/src/Core/Admin.php:584
+msgid "Цветовая гамма"
+msgstr "Color spectrum"
+
+#: include/src/Core/Admin.php:181 include/src/Core/Admin.php:200
+msgid "Белым по черному"
+msgstr "White on black"
+
+#: include/src/Core/Admin.php:182 include/src/Core/Admin.php:201
+msgid "Черным по белому"
+msgstr "Black on white"
+
+#: include/src/Core/Admin.php:183 include/src/Core/Admin.php:202
+msgid "Темно-синим по голубому"
+msgstr "Dark blue on blue"
+
+#: include/src/Core/Admin.php:184 include/src/Core/Admin.php:203
+msgid "Коричневым по бежевому"
+msgstr "Brown on beige"
+
+#: include/src/Core/Admin.php:185 include/src/Core/Admin.php:204
+msgid "Зеленым по темно-коричневому"
+msgstr "Green on dark brown"
+
+#: include/src/Core/Admin.php:211 include/src/Core/Admin.php:586
+msgid "Размер шрифта"
+msgstr "Font size"
+
+#: include/src/Core/Admin.php:218
+msgid "Значение в пикселях."
+msgstr "The value is in pixels."
+
+#: include/src/Core/Admin.php:225 include/src/Core/Admin.php:585
+msgid "Шрифт"
+msgstr "Font"
+
+#: include/src/Core/Admin.php:233
+msgid "Без засечек - Arial"
+msgstr "Sans Serif - Arial"
+
+#: include/src/Core/Admin.php:234
+msgid "С засечками - Times New Roman"
+msgstr "Serif - Times New Roman"
+
+#: include/src/Core/Admin.php:241 include/src/Core/Admin.php:587
+msgid "Межбуквенный интервал"
+msgstr "Letter spacing"
+
+#: include/src/Core/Admin.php:250 include/src/Core/Admin.php:268
+msgid "Одинарный"
+msgstr "Single"
+
+#: include/src/Core/Admin.php:251 include/src/Core/Admin.php:269
+msgid "Полуторный"
+msgstr "One and a half"
+
+#: include/src/Core/Admin.php:252 include/src/Core/Admin.php:270
+msgid "Двойной"
+msgstr "Double"
+
+#: include/src/Core/Admin.php:259 include/src/Core/Admin.php:588
+msgid "Междустрочный интервал"
+msgstr "Line spacing"
+
+#: include/src/Core/Admin.php:277 include/src/Core/Admin.php:589
+msgid "Адаптация изображений"
+msgstr "Adapting images"
+
+#: include/src/Core/Admin.php:285
+msgid "Изображения включены"
+msgstr "Images enable"
+
+#: include/src/Core/Admin.php:286
+msgid "Изображения отключены"
+msgstr "Images disabled"
+
+#: include/src/Core/Admin.php:287
+msgid "Серая гамма"
+msgstr "Gray scale"
+
+#: include/src/Core/Admin.php:294 include/src/Core/Admin.php:590
+msgid "Включить перезагрузку страницы"
+msgstr "Enable page reload"
+
+#: include/src/Core/Admin.php:301
+msgid ""
+"При переходе на обычную версию сайта текущая страница будет презагружена."
+msgstr ""
+"When switching to the regular version of the site, the current page will be "
+"reloaded."
+
+#: include/src/Core/Admin.php:311 include/src/Core/Admin.php:591
+msgid "Включить синтез речи"
+msgstr "Enable speech synthesis"
+
+#: include/src/Core/Admin.php:318
+msgid ""
+"Синтезатор речи озвучит вслух изменения настроек отображения, которые "
+"произведёт пользователь."
+msgstr ""
+"The synthesizer will read aloud the changes to the display settings that the "
+"user will make."
+
+#: include/src/Core/Admin.php:328 include/src/Core/Admin.php:592
+msgid "Включить встроенные элементы"
+msgstr "Include inline elements"
+
+#: include/src/Core/Admin.php:335
+msgid ""
+"Встроенные элементы - это компонент HTML-элемента, который позволяет "
+"встраивать документы, видео, карты и интерактивные медиафайлы на страницу."
+msgstr ""
+"Inline elements are a component of an HTML element that allows you to embed "
+"documents, videos, maps, and interactive media into a page."
+
+#: include/src/Core/Admin.php:345 include/src/Core/Admin.php:593
+msgid "Скрыть панель настроек плагина"
+msgstr "Hide plugin settings panel"
+
+#: include/src/Core/Admin.php:352
+msgid ""
+"Панель настроек плагина для пользователя скроется, когда пользователь "
+"включит версию вашего сайта для слабовидящих, в место неё будет выводится "
+"иконка плагина."
+msgstr ""
+"The plugin settings panel for the user will be hidden, when the user turns "
+"on the visually impaired version of your site, the plugin icon will be "
+"displayed in its place."
+
+#: include/src/Core/Admin.php:362 include/src/Core/Admin.php:594
+msgid "Зафиксировать панель настроек плагина в верхней части страницы"
+msgstr "Freeze the plugin settings panel to the top of the page"
+
+#: include/src/Core/Admin.php:369
+msgid ""
+"Панель настроек плагина для пользователя будет зафиксирована в верхней части "
+"при прокрутке страницы."
+msgstr ""
+"The plugin settings panel for the user will be fixed at the top when "
+"scrolling down the page."
+
+#: include/src/Core/Admin.php:379 include/src/Core/Admin.php:595
+msgid "Язык панели"
+msgstr "Panel language"
+
+#: include/src/Core/Admin.php:442
+msgid "Настройки"
+msgstr "Settings"
+
+#: include/src/Core/Admin.php:450
+msgid "плагин доступности сайта для слабовидящих"
+msgstr "site accessibility plugin for visually impaired"
+
+#: include/src/Core/Admin.php:453
+msgid ""
+"Мы распространием этот плагин на бесплатной основе, но его написание, "
+"поддержка и распространение требует от нас вложения времени, сил и средств. "
+"Пожертвования пользователей могут позволить нам развивать и поддерживать "
+"плагин бесплатно.<br><br> Если плагин полезен для вас - пожалуйста "
+"рассмотрите возможность"
+msgstr ""
+"We will distribute this plugin free of charge, but writing, maintaining and "
+"distributing it requires an investment of time, effort and money from us. "
+"User donations can allow us to develop and maintain the plugin for free."
+"<br><br>If the plugin is useful to you - please consider"
+
+#: include/src/Core/Admin.php:456
+msgid "сделать пожертвование"
+msgstr "make a donation"
+
+#: include/src/Core/Admin.php:458
+msgid "Спасибо за использование Button visually impaired"
+msgstr "Thanks for using Button visually impaired"
+
+#: include/src/Core/Admin.php:464
+msgid "Полезные ссылки"
+msgstr "Useful links"
+
+#: include/src/Core/Admin.php:471
+msgid "Документация"
+msgstr "Documentation"
+
+#: include/src/Core/Admin.php:477
+msgid "Wordpress Форум"
+msgstr "Wordpress Forum"
+
+#: include/src/Core/Admin.php:483
+msgid "Github Форум"
+msgstr "Github Forum"
+
+#: include/src/Core/Admin.php:488
+msgid "Сделать пожертвование"
+msgstr "Make a donation"
+
+#: include/src/Core/Admin.php:495
+msgid "Обратная связь"
+msgstr "Feedback"
+
+#: include/src/Core/Admin.php:499
+msgid "Электронная почта"
+msgstr "Email"
+
+#: include/src/Core/Admin.php:502
+msgid "Написать письмо"
+msgstr "Write a letter"
+
+#: include/src/Core/Admin.php:506
+msgid "Форма обратной связи"
+msgstr "Feedback form"
+
+#: include/src/Core/Admin.php:509
+msgid "Перейти"
+msgstr "Go to"
+
+#: include/src/Core/Admin.php:520
+msgid "Внешний вид версии сайта для слабовидящих"
+msgstr "The appearance of the version of the site for the visually impaired"
+
+#: include/src/Core/Admin.php:553
+msgid "Значение указанной настройки (опции) нет."
+msgstr "The value of the specified setting (option) is not."
+
+#: include/src/Core/Admin.php:561
+msgid "Неправильное значение для поля"
+msgstr "Invalid value for the field"
+
+#: include/src/Core/Bvi.php:45
+msgid "Версия сайта для слабовидящих"
+msgstr "Site version for visually impaired"
+
+#. Plugin Name of the plugin/theme
+msgid "Button visually impaired"
+msgstr "Button visually impaired"
+
+#. Plugin URI of the plugin/theme
+msgid "http://bvi.isvek.ru/"
+msgstr "http://bvi.isvek.ru/"
+
+#. Description of the plugin/theme
+msgid ""
+"Button visually impaired — это плагин, который автоматически изменяет версию "
+"вашего сайта для слабовидящих людей. Панель на сайте для слабовидящих дает "
+"возможность изменять цветовую гамму сайта, размеры шрифтов, синтезатор речи "
+"озвучит вслух изменения настроек. С помощью неё можно изменять функции "
+"сайта, которые удовлетворят потребностями людей с ограниченными "
+"возможностями."
+msgstr ""
+"Button visually impaired - is a plugin that automatically changes the "
+"visually impaired version of your site. The panel on the site for the "
+"visually impaired allows the color scheme of the site, font sizes, the "
+"synthesizer reads aloud settings changes. Thanks to it, you can use the "
+"functions of the site that meet the needs of people with disabilities."
+
+#. Author of the plugin/theme
+msgid "Veks"
+msgstr "Veks"
+
+#. Author URI of the plugin/theme
+msgid "https://github.com/veks"
+msgstr "https://github.com/veks"

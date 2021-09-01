@@ -1,19 +1,19 @@
 ﻿=== Button visually impaired ===
 Contributors: veks
 Donate link: http://bvi.isvek.ru/donate/
-Tags: title, accessibility, accessible, navigation, wcag, focus, alt text, labels, aria
+Tags: bvi, button, visually, impaired, title, accessibility, accessible, navigation, wcag, focus, alt text, labels, aria
 Requires at least: 4.3.1
-Tested up to: 5.4
-Stable tag: 2.0
-Requires PHP: 5.2.4
+Tested up to: 5.8
+Stable tag: 2.1.0
+Requires PHP: 7.4
 License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Версия сайта для слабовидящих.
 
 == Description ==
 
-Button visually impaired — это плагин, который автоматически изменяет версию вашего сайта для слабовидящих людей.
+* Button visually impaired * — это плагин, который автоматически изменяет версию вашего сайта для слабовидящих людей.
 Панель на сайте для слабовидящих дает возможность изменять цветовую гамму сайта, размеры шрифтов, синтезатор речи озвучит вслух изменения настроек.
 С помощью неё можно изменять функции сайта, которые удовлетворят потребностями людей с ограниченными возможностями.
 
@@ -25,12 +25,10 @@ Button visually impaired — это плагин, который автомат�
 * Изменение изображения (серая гамма, скрыть изображение);
 * Изменять межбуквенный интервал (кернинг);
 * Изменять межстрочный интервал;
-* Автоматически устанавливать тег Alt ко всем изображениям сайта;
 * Синтезатор речи озвучит вслух изменения настроек отображения;
 * Отключать встроенные элементы (видео, карты и тд.);
-* Воспроизведение текста;
-* Поддержка браузеров Chrome, Firefox, Safari, Internet Explorer(11, 10), Microsoft Edge, Opera;
-
+* Воспроизведение текста в голос;
+* Поддержка браузеров Chrome, Firefox, Safari, Microsoft Edge, Opera;
 
 <a href="https://bvi.isvek.ru/demo" target="_blank">Демо версия</a>
 
@@ -57,6 +55,11 @@ Button visually impaired — это плагин, который автомат�
 3. Страница настроек Button visually impaired `screenshot-3.jpg`.
 
 == Changelog ==
+
+= 2.0.1 =
+* Обновление интерфейса панели;
+* Исправление ошибок;
+* Добавлен перевод English (United States);
 
 = 2.0 =
 * Добавлена возможность изменять background-image css (серая гамма, скрыть изображение);

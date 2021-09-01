@@ -1,7 +1,11 @@
 <?php
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-	exit();
-}
+/**
+ * @link https://developer.wordpress.org/plugins/the-basics/uninstall-methods/
+ *
+ * @package Bvi
+ * @since   1.0.0
+ */
 
-$option_name = 'bvi_database';
-delete_option( $option_name );
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
+
+delete_option( 'bvi-option' );
