@@ -77,7 +77,7 @@ if ( ! class_exists( 'Core' ) ) {
 		 * Register option.
 		 */
 		public function registerOption() {
-			if ( false === $this->getOption() || ! empty( $this->getOption() ) ) {
+			if ( false === $this->getOption() ) {
 				add_option( $this->pluginOptionName, $this->pluginSetOption );
 			} else {
 				update_option( $this->pluginOptionName, $this->pluginSetOption );

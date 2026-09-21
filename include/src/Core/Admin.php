@@ -51,7 +51,7 @@ if ( ! class_exists( 'Admin' ) ) {
 			$this->fieldColor  = new Color();
 
 			add_action( 'admin_menu', [ $this, 'adminMenu' ] );
-			add_action( 'admin_init', [ $this, 'registerOptions' ] );
+			add_action( 'admin_init', [ $this, 'registerSetting' ] );
 		}
 
 		/**
@@ -79,24 +79,22 @@ if ( ! class_exists( 'Admin' ) ) {
 		 * @return string[]
 		 */
 		public function defaultOptionsValue(): array {
-			$pattern = '/^(true|false|1|0)$/';
-
 			return [
-				'bviActive'        => $pattern,
+				'bviActive'        => '/^(true|false|1|0)$/',
 				'bviTheme'         => '/^(white|black|blue|brown|green)$/',
 				'bviFont'          => '/^(arial|times)$/',
-				'bviFontSize'      => '/^([1-3][0-9])$/',
+				'bviFontSize'      => '/^([1-9]|[1-3][0-9])$/',
 				'bviLetterSpacing' => '(normal|average|big)',
 				'bviLineHeight'    => '(normal|average|big)',
 				'bviImages'        => '(true|false|1|0|grayscale)',
-				'bviReload'        => $pattern,
-				'bviSpeech'        => $pattern,
-				'bviBuiltElements' => $pattern,
-				'bviPanelHide'     => $pattern,
-				'bviPanelFixed'    => $pattern,
+				'bviReload'        => '/^(true|false|1|0)$/',
+				'bviSpeech'        => '/^(true|false|1|0)$/',
+				'bviBuiltElements' => '/^(true|false|1|0)$/',
+				'bviPanelHide'     => '/^(true|false|1|0)$/',
+				'bviPanelFixed'    => '/^(true|false|1|0)$/',
 				'bviLang'          => '(ru-RU|en-US)',
-				/*'bviLinkColor'     => '/#([a-f]|[A-F]|[0-9]){3}(([a-f]|[A-F]|[0-9]){3})?\b/',
-				'bviLinkBg'        => '/#([a-f]|[A-F]|[0-9]){3}(([a-f]|[A-F]|[0-9]){3})?\b/',*/
+				'bviLinkColor'     => '/#([a-f]|[A-F]|[0-9]){3}(([a-f]|[A-F]|[0-9]){3})?\b/',
+				'bviLinkBg'        => '/#([a-f]|[A-F]|[0-9]){3}(([a-f]|[A-F]|[0-9]){3})?\b/',
 			];
 		}
 
@@ -129,13 +127,22 @@ if ( ! class_exists( 'Admin' ) ) {
 		 * Add styles css.
 		 */
 		public function addStylesSettingsPage() {
-			//
+			wp_register_style( 'bvi-styles', false );
+			$custom_css = "
+			#poststuff .inside h2 {
+			    font-size: 18px;
+			    padding: 8px 0;
+			    border-bottom: 1px solid #E6E6E6;
+			    font-weight: 500;
+			}";
+			wp_add_inline_style( 'bvi-styles', $custom_css );
+			wp_enqueue_style( 'bvi-styles' );
 		}
 
 		/**
 		 * Register options.
 		 */
-		public function registerOptions() {
+		public function registerSetting() {
 			register_setting(
 				$this->pluginOptionGroup,
 				$this->pluginOptionName,
@@ -147,7 +154,14 @@ if ( ! class_exists( 'Admin' ) ) {
 
 			add_settings_section(
 				$this->pluginSettingsSection,
+				__( 'Внешний вид версии сайта для слабовидящих', 'bvi' ),
 				null,
+				$this->pluginMenuSlug
+			);
+
+			add_settings_section(
+				$this->pluginSettingsSection . '-widget',
+				__( 'Настройки виджета и шорткода', 'bvi' ),
 				null,
 				$this->pluginMenuSlug
 			);
@@ -391,25 +405,25 @@ if ( ! class_exists( 'Admin' ) ) {
 				],
 			);
 
-			/*add_settings_field(
+			add_settings_field(
 				'bviLinkText',
 				'Текст виджета ссылки для переключения версии сайта',
 				[ $this->fieldText, 'render' ],
 				$this->pluginMenuSlug,
-				$this->pluginSettingsSection,
+				$this->pluginSettingsSection . '-widget',
 				[
 					'name'        => 'bviLinkText',
 					'label_for'   => 'bviLinkText',
-					'description' => '',
+					'description' => __( 'Данный текст не применяется в шорткоде.', 'bvi' ),
 				],
-			);*/
+			);
 
-			/*add_settings_field(
+			add_settings_field(
 				'bviLinkColor',
 				'Цвет ссылки для переключения версии сайта',
 				[ $this->fieldColor, 'render' ],
 				$this->pluginMenuSlug,
-				$this->pluginSettingsSection,
+				$this->pluginSettingsSection . '-widget',
 				[
 					'name'        => 'bviLinkColor',
 					'label_for'   => 'bviLinkColor',
@@ -422,13 +436,13 @@ if ( ! class_exists( 'Admin' ) ) {
 				'Фон ссылки для переключения версии сайта',
 				[ $this->fieldColor, 'render' ],
 				$this->pluginMenuSlug,
-				$this->pluginSettingsSection,
+				$this->pluginSettingsSection . '-widget',
 				[
 					'name'        => 'bviLinkBg',
 					'label_for'   => 'bviLinkBg',
 					'description' => 'Данный цвет применяется в виджете и шорткоде.',
 				],
-			);*/
+			);
 		}
 
 		/**
@@ -436,105 +450,104 @@ if ( ! class_exists( 'Admin' ) ) {
 		 */
 		public function displayOptionSettings() {
 			if ( current_user_can( 'administrator' ) ) : ?>
-				<div class="wrap">
-					<h1 class="wp-heading-inline"><?php echo $this->pluginName; ?><sup><small
-								style="font-size: small">v<?php echo BVI_VERSION; ?></small></sup>
-						- <?php _e( 'Настройки', 'bvi' ); ?></h1>
-					<hr class="wp-header-end">
-					<div id="poststuff">
-						<div id="post-body" class="metabox-holder columns-2">
-							<div id="postbox-container-1" class="postbox-container">
-								<div id="side-sortables" class="meta-box-sortables ui-sortable">
-									<div class="postbox">
-										<h2><?php echo $this->pluginName . ' ' . BVI_VERSION; ?>
-											- <?php _e( 'плагин доступности сайта для слабовидящих', 'bvi' ); ?></h2>
-										<div class="inside">
-											<div id="submitpost" class="submitbox">
+                <div class="wrap">
+                    <h1 class="wp-heading-inline"><?php echo $this->pluginName; ?><sup><small
+                                    style="font-size: small">v<?php echo BVI_VERSION; ?></small></sup>
+                        - <?php _e( 'Настройки', 'bvi' ); ?></h1>
+                    <hr class="wp-header-end">
+                    <div id="poststuff">
+                        <div id="post-body" class="metabox-holder columns-2">
+                            <div id="postbox-container-1" class="postbox-container">
+                                <div id="side-sortables" class="meta-box-sortables ui-sortable">
+                                    <div class="postbox">
+                                        <h2><?php echo $this->pluginName . ' ' . BVI_VERSION; ?>
+                                            - <?php _e( 'плагин доступности сайта для слабовидящих', 'bvi' ); ?></h2>
+                                        <div class="inside">
+                                            <div id="submitpost" class="submitbox">
 												<?php _e( 'Мы распространием этот плагин на бесплатной основе, но его написание, поддержка и распространение требует от нас вложения времени, сил и средств. Пожертвования пользователей могут позволить нам развивать и поддерживать плагин бесплатно.<br><br> Если плагин полезен для вас - пожалуйста рассмотрите возможность', 'bvi' ); ?>
-												<a href="https://bvi.isvek.ru/donate/" rel="noopener noreferrer"
-												   style="color: red !important;" target="_blank">
+                                                <a href="https://bvi.isvek.ru/donate/" rel="noopener noreferrer"
+                                                   style="color: red !important;" target="_blank">
 													<?php _e( 'сделать пожертвование', 'bvi' ); ?></a>.
-												<br><br>
+                                                <br><br>
 												<?php _e( 'Спасибо за использование Button visually impaired', 'bvi' ); ?>
-												!!!
-											</div>
-										</div>
-									</div>
-									<div class="postbox">
-										<h2><?php _e( 'Полезные ссылки', 'bvi' ); ?></h2>
-										<div class="inside">
-											<ul>
-												<li>
-													<i aria-hidden="true" class="dashicons dashicons-external"></i>
-													<a href="https://bvi.isvek.ru/ustanovka-plagina/wordpress/"
-													   rel="noopener noreferrer"
-													   target="_blank"><?php _e( 'Документация', 'bvi' ); ?></a>
-												</li>
-												<li>
-													<i aria-hidden="true" class="dashicons dashicons-external"></i>
-													<a href="https://wordpress.org/support/plugin/button-visually-impaired/"
-													   rel="noopener noreferrer"
-													   target="_blank"><?php _e( 'Wordpress Форум', 'bvi' ); ?></a>
-												</li>
-												<li>
-													<i aria-hidden="true" class="dashicons dashicons-external"></i>
-													<a href="https://github.com/veks/button-visually-impaired-javascript/issues"
-													   rel="noopener noreferrer"
-													   target="_blank"><?php _e( 'Github Форум', 'bvi' ); ?></a>
-												</li>
-												<li>
-													<i aria-hidden="true" class="dashicons dashicons-external"></i>
-													<a href="https://bvi.isvek.ru/donate/" rel="noopener noreferrer"
-													   target="_blank"><?php _e( 'Сделать пожертвование', 'bvi' ); ?>
-													</a>
-												</li>
-											</ul>
-										</div>
-									</div>
-									<div class="postbox">
-										<h2><?php _e( 'Обратная связь', 'bvi' ); ?></h2>
-										<div class="inside">
-											<ul>
-												<li>
+                                                !!!
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="postbox">
+                                        <h2><?php _e( 'Полезные ссылки', 'bvi' ); ?></h2>
+                                        <div class="inside">
+                                            <ul>
+                                                <li>
+                                                    <i aria-hidden="true" class="dashicons dashicons-external"></i>
+                                                    <a href="https://bvi.isvek.ru/ustanovka-plagina/wordpress/"
+                                                       rel="noopener noreferrer"
+                                                       target="_blank"><?php _e( 'Документация', 'bvi' ); ?></a>
+                                                </li>
+                                                <li>
+                                                    <i aria-hidden="true" class="dashicons dashicons-external"></i>
+                                                    <a href="https://wordpress.org/support/plugin/button-visually-impaired/"
+                                                       rel="noopener noreferrer"
+                                                       target="_blank"><?php _e( 'Wordpress Форум', 'bvi' ); ?></a>
+                                                </li>
+                                                <li>
+                                                    <i aria-hidden="true" class="dashicons dashicons-external"></i>
+                                                    <a href="https://github.com/veks/button-visually-impaired-javascript/issues"
+                                                       rel="noopener noreferrer"
+                                                       target="_blank"><?php _e( 'Github Форум', 'bvi' ); ?></a>
+                                                </li>
+                                                <li>
+                                                    <i aria-hidden="true" class="dashicons dashicons-external"></i>
+                                                    <a href="https://bvi.isvek.ru/donate/" rel="noopener noreferrer"
+                                                       target="_blank"><?php _e( 'Сделать пожертвование', 'bvi' ); ?>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="postbox">
+                                        <h2><?php _e( 'Обратная связь', 'bvi' ); ?></h2>
+                                        <div class="inside">
+                                            <ul>
+                                                <li>
 													<?php _e( 'Электронная почта', 'bvi' ); ?>
-													: bvi@isvek.ru
-													<a href="mailto:bvi@isvek.ru">
+                                                    : bvi@isvek.ru
+                                                    <a href="mailto:bvi@isvek.ru">
 														<?php _e( 'Написать письмо', 'bvi' ); ?>
-													</a>
-												</li>
-												<li>
+                                                    </a>
+                                                </li>
+                                                <li>
 													<?php _e( 'Форма обратной связи', 'bvi' ); ?> -
-													<a href="https://bvi.isvek.ru/feedback/" rel="noopener noreferrer"
-													   target="_blank">
+                                                    <a href="https://bvi.isvek.ru/feedback/" rel="noopener noreferrer"
+                                                       target="_blank">
 														<?php _e( 'Перейти', 'bvi' ); ?>
-													</a>
-												</li>
-											</ul>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div id="postbox-container-2" class="postbox-container">
-								<div id="normal-sortables" class="meta-box-sortables ui-sortable">
-									<div class="postbox">
-										<h2><?php _e( 'Внешний вид версии сайта для слабовидящих', 'bvi' ); ?></h2>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="postbox-container-2" class="postbox-container">
+                                <div id="normal-sortables" class="meta-box-sortables ui-sortable">
+                                    <div class="postbox">
 										<?php settings_errors(); ?>
-										<div class="inside">
-											<form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>"
-												  method="post">
+                                        <div class="inside">
+                                            <form action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>"
+                                                  method="post">
 												<?php settings_fields( $this->pluginOptionGroup ); ?>
 												<?php do_settings_sections( $this->pluginMenuSlug ); ?>
 												<?php submit_button(); ?>
-												<br class="clear">
-											</form>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<br class="clear">
-					</div>
-				</div>
+                                                <br class="clear">
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br class="clear">
+                    </div>
+                </div>
 			<?php endif;
 		}
 
@@ -593,9 +606,9 @@ if ( ! class_exists( 'Admin' ) ) {
 				'bviPanelHide'      => __( 'Скрыть панель настроек плагина', 'bvi' ),
 				'bviPanelFixed'     => __( 'Зафиксировать панель настроек плагина в верхней части страницы', 'bvi' ),
 				'bviLang'           => __( 'Язык панели', 'bvi' ),
-				/*'bviLinkColor'      => 'Цвет ссылки для переключения версии сайта',
-				'bviLinkBg'         => 'Фон ссылки для переключения версии сайта',
-				'bviLinkText'       => 'Текст виджета ссылки для переключения версии сайта',*/
+				'bviLinkColor'      => __( 'Цвет ссылки для переключения версии сайта', 'bvi' ),
+				'bviLinkBg'         => __( 'Фон ссылки для переключения версии сайта', 'bvi' ),
+				'bviLinkText'       => __( 'Текст виджета ссылки для переключения версии сайта', 'bvi' ),
 			];
 
 			return $array[ $key ];

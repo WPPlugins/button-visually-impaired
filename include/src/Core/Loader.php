@@ -92,7 +92,7 @@ if ( ! class_exists( 'Loader' ) ) {
 		public function register(): array {
 			$classes = [];
 
-			foreach ( $this->getClasses() as $class ) {
+			foreach ( $this->classes as $class ) {
 				$classes[] = new $class;
 			}
 

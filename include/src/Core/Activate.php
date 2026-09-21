@@ -17,11 +17,6 @@ if ( ! class_exists( 'Activate' ) ) {
 	class Activate extends Core {
 
 		/**
-		 * @var Core $core
-		 */
-		public Core $core;
-
-		/**
 		 * Plugin instance.
 		 */
 		protected static ?Activate $instance = null;
@@ -40,7 +35,7 @@ if ( ! class_exists( 'Activate' ) ) {
 		}
 
 		/**
-		 * Activate
+		 * Activate plugin.
 		 */
 		public function activation() {
 			$this->setOption( [

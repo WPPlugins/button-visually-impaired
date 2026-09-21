@@ -11,7 +11,7 @@
  * Plugin Name: Button visually impaired
  * Plugin URI: http://bvi.isvek.ru/
  * Description: Button visually impaired — это плагин, который автоматически изменяет версию вашего сайта для слабовидящих людей. Панель на сайте для слабовидящих дает возможность изменять цветовую гамму сайта, размеры шрифтов, синтезатор речи озвучит вслух изменения настроек. С помощью неё можно изменять функции сайта, которые удовлетворят потребностями людей с ограниченными возможностями.
- * Version: 2.2.0
+ * Version: 2.3.0
  * Author: Veks
  * Text Domain: bvi
  * Domain Path: /languages
@@ -24,11 +24,12 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'BVI_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BVI_URL', plugin_dir_url( __FILE__ ) );
+define( 'BVI_FILE', __FILE__ );
 define( 'BVI_LANG_PATH', dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 
 const BVI_URL_CSS     = BVI_URL . 'assets/css/';
 const BVI_URL_JS      = BVI_URL . 'assets/js/';
-const BVI_VERSION     = '2.2.0';
+const BVI_VERSION     = '2.3.0';
 const BVI_PHP_VERSION = '7.4';
 
 /**
@@ -68,7 +69,21 @@ if ( class_exists( '\\Bvi\\Core\\Activate' ) ) {
 	/**
 	 * Activate plugin hook.
 	 */
-	register_activation_hook( __FILE__, function () {
+	$core = new \Bvi\Core\Core();
+
+	if ( false === $core->getOption() ) {
+		Bvi\Core\Activate::getInstance()->activation();
+	}
+
+	register_activation_hook( BVI_FILE, function () {
 		Bvi\Core\Activate::getInstance()->activation();
 	} );
+}
+
+if ( class_exists( '\\Bvi\\Core\\Upgrade' ) ) {
+
+	/**
+	 * Upgrade plugin.
+	 */
+	Bvi\Core\Upgrade::getInstance()->registerUpgrade();
 }

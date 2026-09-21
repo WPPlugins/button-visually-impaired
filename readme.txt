@@ -4,7 +4,7 @@ Donate link: http://bvi.isvek.ru/donate/
 Tags: accessible, button, visually, impaired, title, accessibility, navigation, wcag, focus, alt text, labels, aria
 Requires at least: 4.3.1
 Tested up to: 5.8
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -55,6 +55,9 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 3. Страница настроек Button visually impaired `screenshot-3.jpg`.
 
 == Changelog ==
+
+= 2.3.0 =
+* Исправление ошибок;
 
 = 2.2.0 =
 * Исправление ошибок;
